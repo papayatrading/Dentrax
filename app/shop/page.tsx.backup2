@@ -1,0 +1,1011 @@
+'use client'
+
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ShoppingCart, Filter, Search, Star, Heart, Shield, Zap, Target, Award, Check, X } from 'lucide-react'
+import { useCart } from '../contexts/CartContext'
+import { CartSidebar } from '../components/CartSidebar'
+
+const products = [
+  {
+    id: 'fx3',
+    name: 'Dentrax FX3',
+    tagline: 'Floss with Power. Smile with Confidence.',
+    price: 55,
+    originalPrice: 75,
+    image: '/images/FX3.webp',
+    rating: 4.8,
+    reviews: 1247,
+    highlights: [
+      '3 Pressure Modes: Soft • Normal • Power',
+      '300 ml Tank for continuous cleaning',
+      '360° Rotating Nozzle',
+      'Type-C Fast Charging (2000 mAh ≈ 30 days)',
+      'IPX7 Waterproof',
+      'CE / RoHS Certified'
+    ],
+    description: 'Experience deep precision cleaning with Dentrax FX3. Its high-pressure micro-pulses remove plaque and debris from hard-to-reach areas — gentle on gums, tough on bacteria.',
+    longDescription: {
+      overview: 'Transform your daily oral care routine with the Dentrax FX3 Water Flosser. This advanced at-home water flossing device delivers professional-grade cleaning results, removing up to 99.9% of plaque from treated areas while being gentle on your gums. Perfect for anyone seeking healthier gums, fresher breath, and a more confident smile.',
+      features: [
+        'Professional Water Flossing: Delivers up to 1400 pulses per minute for thorough plaque removal between teeth and along the gumline',
+        'Smart Pressure Control: Automatically adjusts water pressure based on your comfort level and selected mode',
+        '360° Rotating Nozzle: Easily reaches all areas of your mouth for comprehensive cleaning coverage',
+        'Large 300ml Reservoir: Continuous cleaning without frequent refills - perfect for family use',
+        'Type-C Fast Charging: Full charge in just 4 hours, providing up to 30 days of daily use',
+        'IPX7 Waterproof Design: Fully submersible for easy cleaning and bathroom use',
+        'Multiple Pressure Modes: Choose from Soft, Normal, and Power settings based on your sensitivity',
+        'Quiet Operation: Advanced noise reduction for peaceful morning routines'
+      ],
+      benefits: [
+        'Removes up to 99.9% of plaque from treated areas for superior oral health',
+        'Reduces gingivitis by up to 52% when used consistently twice daily',
+        'Gentle on gums while providing professional-level cleaning',
+        'Prevents cavities and tooth decay by removing hidden food particles',
+        'Eliminates bad breath at its source for lasting freshness',
+        'Easy to use for the whole family with customizable settings',
+        'Saves time compared to traditional flossing methods',
+        'Clinically proven results in just 2 weeks of regular use'
+      ],
+      specifications: {
+        'Water Pressure': 'Up to 120 PSI',
+        'Pulse Rate': '1200-1400 pulses/min',
+        'Battery Life': '30 days per charge',
+        'Charging Time': '4 hours',
+        'Water Tank': '300ml',
+        'Weight': '280g',
+        'Dimensions': '8.5 x 4.2 x 21.5 cm',
+        'Certifications': 'CE, RoHS, FDA Listed'
+      },
+      usage: 'Getting started is easy! Fill the reservoir with lukewarm water (you can add mouthwash for extra freshness). Select your preferred pressure mode - start with "Soft" if you have sensitive gums. Place the nozzle at a 45-degree angle against your gumline and gently guide it along your teeth. Use for 1-2 minutes per session, ideally after brushing. For best results, use twice daily. Replace the nozzle every 3-6 months or when you notice reduced performance.'
+    },
+    icon: Shield,
+    color: 'from-blue-500 to-cyan-600',
+    featured: true,
+    inStock: true,
+    category: 'Water Flosser'
+  },
+  {
+    id: 'tb3-pro',
+    name: 'Dentrax TB3 Pro',
+    tagline: 'Professional Cleaning. Everyday Comfort.',
+    price: 45,
+    originalPrice: 60,
+    image: '/images/TB3PRO.webp',
+    rating: 4.7,
+    reviews: 892,
+    highlights: [
+      '40,000 Sonic Vibrations per Minute',
+      '4 Modes: Clean • White • Polish • Massage',
+      'Smart Pressure Sensor',
+      'IPX7 Waterproof',
+      '30-Day Battery Life • USB-C Charging',
+      'Replaceable Brush Heads'
+    ],
+    description: 'Designed for precision and comfort, TB3 Pro adapts to your brushing style. Smart sensors protect your gums while sonic vibrations ensure a deeper, brighter clean.',
+    longDescription: {
+      overview: 'Experience the power of professional sonic cleaning at home with the Dentrax TB3 Pro Electric Toothbrush. This advanced sonic toothbrush combines smart technology with gentle, effective teeth cleaning to give you dentist-quality results in just 2 minutes a day. Perfect for anyone who wants healthier gums, whiter teeth, and a fresher smile.',
+      features: [
+        'Professional Sonic Technology: 40,000 gentle vibrations per minute for superior plaque removal',
+        'Smart Pressure Sensor: Automatically reduces power if you brush too hard to protect your gums',
+        '4 Specialized Cleaning Modes: Clean, White, Polish, and Massage for different oral care needs',
+        '30-Day Battery Life: Powerful lithium-ion battery with convenient USB-C charging',
+        'IPX7 Waterproof: Fully submersible design safe for shower use',
+        'Replaceable Brush Heads: Multiple head types available for sensitive teeth, whitening, or gum care',
+        'Smart Timer: 2-minute timer with 30-second quadrant alerts to ensure thorough cleaning',
+        'Travel Case Included: Protective storage case perfect for business trips'
+      ],
+      benefits: [
+        'Removes up to 7x more plaque than manual brushing for dramatically cleaner teeth',
+        'Clinically proven to reduce gingivitis by up to 75% in just 3 months',
+        'Naturally whitens teeth by removing surface stains without harsh abrasives',
+        'Massages gums to improve circulation and reduce sensitivity',
+        'Gentle on enamel while providing professional cleaning power',
+        'Saves time with efficient 2-minute cleaning cycles',
+        'Reduces dental visits by maintaining optimal oral health',
+        'Perfect for braces, implants, and sensitive teeth'
+      ],
+      specifications: {
+        'Vibration Speed': '40,000 strokes/min',
+        'Battery Life': '30 days per charge',
+        'Charging Time': '2 hours',
+        'Weight': '120g (without brush head)',
+        'Dimensions': '2.5 x 2.5 x 23 cm',
+        'Brush Heads': '2 included (additional heads sold separately)',
+        'Certifications': 'CE, RoHS, FDA Listed'
+      },
+      usage: 'Start your day right with professional cleaning! Wet your brush head and apply a pea-sized amount of toothpaste. Select your preferred mode: "Clean" for everyday use, "White" for stain removal, "Polish" for smoothing, or "Massage" for gum care. Gently guide the brush head along your teeth at a 45-degree angle, spending 30 seconds per quadrant as the timer indicates. Brush for the full 2 minutes to ensure complete coverage. For best results, replace your brush head every 3 months or when bristles appear worn.'
+    },
+    icon: Zap,
+    color: 'from-purple-500 to-indigo-600',
+    featured: false,
+    inStock: true,
+    category: 'Sonic Toothbrush'
+  },
+  {
+    id: 'tb3-light',
+    name: 'Dentrax TB3 Light',
+    tagline: 'Lightweight. Powerful. Travel-Ready.',
+    price: 35,
+    originalPrice: 40,
+    image: '/images/TP3LIGHT.jpg',
+    rating: 4.6,
+    reviews: 654,
+    highlights: [
+      '30,000 Sonic Vibrations per Minute',
+      '2 Modes: Standard • Gentle',
+      '20-Day Battery Life',
+      'IPX7 Waterproof',
+      'Compact Travel Case Included'
+    ],
+    description: 'Small in size, big in performance. TB3 Light is designed for travel, offering effortless cleaning wherever you go — powered by Dentrax innovation.',
+    longDescription: {
+      overview: 'Take professional oral care anywhere with the Dentrax TB3 Light Travel Toothbrush. Despite its compact size, this portable electric toothbrush delivers powerful sonic cleaning technology that rivals full-size models. Perfect for frequent travelers, business professionals, and anyone who wants dentist-quality teeth cleaning on the go.',
+      features: [
+        'Powerful Sonic Cleaning: 30,000 vibrations per minute in a compact, travel-friendly design',
+        'Dual Cleaning Modes: Standard mode for everyday cleaning, Gentle mode for sensitive teeth',
+        'Extended 20-Day Battery: Long-lasting power for multiple trips without recharging',
+        'Ultra-Compact Design: 30% smaller than traditional electric toothbrushes',
+        'IPX7 Waterproof: Safe for travel and bathroom use worldwide',
+        'Travel Case Included: Doubles as a charging station for ultimate convenience',
+        'Smart Timer: 2-minute brushing timer with pause function for thorough cleaning',
+        'Universal USB Charging: Works with any USB charger for global travel compatibility'
+      ],
+      benefits: [
+        'Reduces plaque buildup by up to 300% more than manual brushing',
+        'Maintains professional oral health even while traveling',
+        'Gentle on sensitive teeth and gums for comfortable cleaning',
+        'Fits easily in any travel bag or toiletry kit',
+        'Eliminates the need for disposable toothbrushes on trips',
+        'Quick 2-minute cleaning saves time in busy travel schedules',
+        'Consistent oral care routine prevents travel-related dental issues',
+        'Perfect for families - each person can have their own'
+      ],
+      specifications: {
+        'Vibration Speed': '30,000 strokes/min',
+        'Battery Life': '20 days per charge',
+        'Charging Time': '2 hours',
+        'Weight': '95g (with travel case)',
+        'Dimensions': '2.2 x 2.2 x 20 cm (folded)',
+        'Travel Case': 'Integrated with USB charging port',
+        'Certifications': 'CE, RoHS, FDA Listed'
+      },
+      usage: 'Perfect for travel convenience! The TB3 Light folds compactly for storage. When ready to use, unfold the handle and wet the brush head. Apply toothpaste and choose your mode - "Standard" for regular cleaning or "Gentle" for sensitive teeth. Brush for 2 minutes with the built-in timer guiding your routine. The travel case doubles as a charging station, so keep it plugged in when not in use. Your brush head should be replaced every 3 months for optimal cleaning performance.'
+    },
+    icon: Target,
+    color: 'from-green-500 to-emerald-600',
+    featured: false,
+    inStock: true,
+    category: 'Travel Toothbrush'
+  }
+]
+
+const categories = ['All', 'Water Flosser', 'Sonic Toothbrush', 'Travel Toothbrush']
+const sortOptions = ['Featured', 'Price: Low to High', 'Price: High to Low', 'Rating', 'Newest']
+
+export default function ShopPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [sortBy, setSortBy] = useState('Featured')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [quickViewProduct, setQuickViewProduct] = useState<typeof products[0] | null>(null)
+  const [showLongDescription, setShowLongDescription] = useState<typeof products[0] | null>(null)
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
+  const [isAddingToCart, setIsAddingToCart] = useState<string | null>(null)
+  const { addItem, openCart, getTotalItems } = useCart()
+
+  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
+    setToast({ message, type })
+    setTimeout(() => setToast(null), 3000)
+  }
+
+  const handleAddToCart = async (product: typeof products[0]) => {
+    setIsAddingToCart(product.id)
+    
+    // Simulate API call delay for better UX
+    await new Promise(resolve => setTimeout(resolve, 600))
+    
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image
+    })
+    
+    setIsAddingToCart(null)
+    showToast(`${product.name} added to cart!`, 'success')
+    openCart()
+  }
+
+  const filteredProducts = products
+    .filter(product => {
+      const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory
+      const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           product.description.toLowerCase().includes(searchQuery.toLowerCase())
+      return matchesCategory && matchesSearch
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case 'Price: Low to High':
+          return a.price - b.price
+        case 'Price: High to Low':
+          return b.price - a.price
+        case 'Rating':
+          return b.rating - a.rating
+        default:
+          return a.featured ? -1 : 1
+      }
+    })
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b border-gray-200">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <Link href="/" className="text-2xl font-bold text-primary">
+              Dentrax
+            </Link>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={openCart}
+                className="relative p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <ShoppingCart className="w-6 h-6 text-gray-600" />
+                {getTotalItems() > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                    {getTotalItems()}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-primary via-secondary to-primary text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl lg:text-6xl font-bold mb-6"
+          >
+            Professional Oral Care
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-xl text-white/90 max-w-2xl mx-auto mb-8"
+          >
+            Clinically proven devices designed for superior oral health outcomes
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="flex items-center justify-center gap-6 text-white/80"
+          >
+            <div className="flex items-center gap-2">
+              <Shield className="w-5 h-5" />
+              <span>Clinically Tested</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Award className="w-5 h-5" />
+              <span>FDA Approved</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Filters and Search */}
+      <section className="py-8 bg-white border-b border-gray-200">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
+            {/* Search */}
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              />
+            </div>
+
+            {/* Filters */}
+            <div className="flex items-center gap-4">
+              {/* Category Filter */}
+              <div className="flex items-center gap-2">
+                <Filter className="w-5 h-5 text-gray-600" />
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                >
+                  {categories.map(category => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Sort */}
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              >
+                {sortOptions.map(option => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products Grid */}
+      <section className="py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProducts.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 group"
+              >
+                {/* Product Image */}
+                <div className="relative h-64 bg-white p-6 flex items-center justify-center">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    width={250}
+                    height={250}
+                    className="relative z-10 object-contain"
+                  />
+                  {product.featured && (
+                    <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                      Featured
+                    </div>
+                  )}
+                  <button className="absolute top-4 right-4 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors">
+                    <Heart className="w-5 h-5 text-gray-600" />
+                  </button>
+                </div>
+
+                {/* Product Info */}
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-primary font-medium">{product.category}</span>
+                    <div className="flex items-center gap-1">
+                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                      <span className="text-sm text-gray-600">{product.rating} ({product.reviews})</span>
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{product.name}</h3>
+                  <p className="text-gray-600 text-sm mb-4">{product.tagline}</p>
+
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-2xl font-bold text-primary">{product.price} JOD</span>
+                    {product.originalPrice > product.price && (
+                      <span className="text-lg text-gray-500 line-through">{product.originalPrice} JOD</span>
+                    )}
+                  </div>
+
+                  {/* Key Features */}
+                  <div className="space-y-2 mb-6">
+                    {product.highlights.slice(0, 3).map((highlight, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                        <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0"></div>
+                        <span>{highlight}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => handleAddToCart(product)}
+                      disabled={isAddingToCart === product.id}
+                      className="flex-1 bg-gradient-to-r from-primary to-secondary text-white py-3 px-4 rounded-lg font-semibold hover:from-primary/90 hover:to-secondary/90 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl transform hover:scale-105"
+                    >
+                      {isAddingToCart === product.id ? (
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                          className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                        />
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-4 h-4" />
+                          Add to Cart
+                        </>
+                      )}
+                    </button>
+                    <button 
+                      onClick={() => setQuickViewProduct(product)}
+                      className="px-4 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
+                    >
+                      Description
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">No products found matching your criteria.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Newsletter Signup */}
+      <section className="py-16 bg-primary text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">Stay Updated</h2>
+          <p className="text-white/90 mb-8 max-w-md mx-auto">
+            Get the latest updates on new products and oral health tips
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="flex-1 px-4 py-3 rounded-lg text-gray-900"
+            />
+            <button className="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick View Modal */}
+      {quickViewProduct && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+          >
+            <div className="p-6">
+              {/* Close Button */}
+              <button
+                onClick={() => setQuickViewProduct(null)}
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Product Image */}
+                <div className="relative">
+                  <div className="aspect-square bg-gray-50 rounded-xl overflow-hidden">
+                    <Image
+                      src={quickViewProduct.image}
+                      alt={quickViewProduct.name}
+                      width={500}
+                      height={500}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+
+                {/* Product Details */}
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="text-3xl font-bold text-gray-900 mb-2">{quickViewProduct.name}</h2>
+                    <p className="text-xl text-primary font-semibold">{quickViewProduct.price} JOD</p>
+                    {quickViewProduct.originalPrice > quickViewProduct.price && (
+                      <p className="text-lg text-gray-500 line-through">{quickViewProduct.originalPrice} JOD</p>
+                    )}
+                    <div className="flex items-center gap-2 mt-2">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <svg key={i} className={`w-5 h-5 ${i < Math.floor(quickViewProduct.rating) ? 'text-yellow-400' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <span className="text-gray-600">({quickViewProduct.reviews} reviews)</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-gray-700 leading-relaxed">{quickViewProduct.description}</p>
+                  </div>
+
+                  {/* Highlights */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3">Key Features</h3>
+                    <div className="grid grid-cols-1 gap-2">
+                      {quickViewProduct.highlights.map((highlight, index) => (
+                        <div key={index} className="flex items-center gap-3">
+                          <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
+                          <span className="text-gray-700">{highlight}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex gap-4 pt-6">
+                    <button
+                      onClick={() => {
+                        addItem({
+                          id: quickViewProduct.id,
+                          name: quickViewProduct.name,
+                          price: quickViewProduct.price,
+                          image: quickViewProduct.image
+                        })
+                        openCart()
+                        setQuickViewProduct(null)
+                      }}
+                      className="flex-1 bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+                    >
+                      <ShoppingCart className="w-5 h-5" />
+                      Add to Cart
+                    </button>
+                    <button
+                      onClick={() => setShowLongDescription(quickViewProduct)}
+                      className="px-6 py-3 border-2 border-primary/20 text-primary rounded-lg hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 font-semibold flex items-center justify-center gap-2"
+                    >
+                      <Award className="w-5 h-5" />
+                      Details
+                    </button>
+                    <button
+                      onClick={() => setQuickViewProduct(null)}
+                      className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Long Description Modal - Temporarily commented out for debugging */}
+      {/* <AnimatePresence>
+        {showLongDescription && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setShowLongDescription(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="relative">
+                <div className={`h-32 bg-gradient-to-r ${showLongDescription.color} relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-black/20"></div>
+                  <div className="absolute top-4 right-4">
+                    <button
+                      onClick={() => setShowLongDescription(null)}
+                      className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                    >
+                      <X className="w-6 h-6" />
+                    </button>
+                  </div>
+                  <div className="absolute bottom-6 left-6 text-white">
+                    <h2 className="text-3xl font-bold mb-2">{showLongDescription.name}</h2>
+                    <p className="text-white/90 text-lg">{showLongDescription.tagline}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-8 overflow-y-auto max-h-[calc(90vh-8rem)]">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Product Image */}
+                  <div className="lg:col-span-1">
+                    <div className="sticky top-0">
+                      <Image
+                        src={showLongDescription.image}
+                        alt={showLongDescription.name}
+                        width={400}
+                        height={400}
+                        className="w-full h-auto object-contain rounded-2xl shadow-lg"
+                      />
+                      <div className="mt-6 space-y-4">
+                        <div className="flex items-center gap-3 p-4 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl">
+                          <div className={`w-12 h-12 bg-gradient-to-r ${showLongDescription.color} rounded-xl flex items-center justify-center`}>
+                            <showLongDescription.icon className="w-6 h-6 text-white" />
+                          </div>
+                          <div>
+                            <p className="font-semibold text-gray-900">{showLongDescription.category}</p>
+                            <p className="text-sm text-gray-600">Premium Quality</p>
+                          </div>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-3xl font-bold text-primary">{showLongDescription.price} JOD</p>
+                          {showLongDescription.originalPrice > showLongDescription.price && (
+                            <p className="text-lg text-gray-500 line-through">{showLongDescription.originalPrice} JOD</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Detailed Information */}
+                  <div className="lg:col-span-2 space-y-6">
+                    {/* Overview Card */}
+                    <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 shadow-lg border border-blue-100">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                          <Award className="w-5 h-5 text-white" />
+                        </div>
+                        Overview
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed text-lg">{showLongDescription.longDescription.overview}</p>
+                    </div>
+
+                    {/* Key Features Card */}
+                    <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                          <Zap className="w-5 h-5 text-white" />
+                        </div>
+                        Key Features
+                      </h3>
+                      <div className="grid grid-cols-1 gap-4">
+                        {showLongDescription.longDescription.features.map((feature, index) => (
+                          <motion.div
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="flex items-start gap-4 p-4 bg-gradient-to-r from-gray-50 to-blue-50/30 rounded-xl hover:from-blue-50 hover:to-cyan-50/30 transition-all duration-300 border border-gray-100 hover:border-blue-200 group"
+                          >
+                            <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform duration-300"></div>
+                            <span className="text-gray-700 leading-relaxed font-medium">{feature}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Benefits Card */}
+                    <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 shadow-lg border border-green-100">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+                          <Heart className="w-5 h-5 text-white" />
+                        </div>
+                        Health Benefits
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {showLongDescription.longDescription.benefits.map((benefit, index) => (
+                          <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="flex items-start gap-3 p-4 bg-white/70 rounded-xl hover:bg-white transition-all duration-300 border border-green-200 hover:shadow-md group"
+                          >
+                            <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300" />
+                            <span className="text-gray-700 font-medium leading-relaxed">{benefit}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Specifications */}
+                    <div className="bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50/30 rounded-3xl p-8 mb-6 shadow-xl border border-gray-200/50 backdrop-blur-sm relative overflow-hidden">
+                      {/* Background decorative elements */}
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-200/20 to-indigo-200/20 rounded-full blur-2xl"></div>
+                      <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-br from-blue-200/20 to-cyan-200/20 rounded-full blur-xl"></div>
+
+                      <div className="relative z-10">
+                        <h3 className="text-3xl font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent mb-8 flex items-center gap-4">
+                          <div className="w-12 h-12 bg-gradient-to-br from-purple-500 via-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <Shield className="w-6 h-6 text-white" />
+                          </div>
+                          Technical Specifications
+                          <div className="flex-1 h-px bg-gradient-to-r from-purple-200 to-transparent"></div>
+                        </h3>
+
+                        {/* Main Specifications Grid */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                          {Object.entries(showLongDescription.longDescription.specifications).map(([key, value], index) => {
+                            // Enhanced icons for different spec types
+                            const getSpecIcon = (specKey: string) => {
+                              switch (specKey.toLowerCase()) {
+                                case 'water pressure':
+                                case 'pressure range':
+                                  return '🌊';
+                                case 'pulse rate':
+                                  return '⚡';
+                                case 'battery life':
+                                  return '🔋';
+                                case 'charging time':
+                                  return '⚡';
+                                case 'water tank':
+                                  return '💧';
+                                case 'weight':
+                                  return '⚖️';
+                                case 'dimensions':
+                                  return '�';
+                                case 'vibration speed':
+                                  return '🔄';
+                                case 'certifications':
+                                  return '🏆';
+                                default:
+                                  return '�';
+                              }
+                            };
+
+                            // Enhanced colors with more sophisticated gradients
+                            const getSpecColor = (specKey: string) => {
+                              switch (specKey.toLowerCase()) {
+                                case 'water pressure':
+                                case 'pressure range':
+                                case 'water tank':
+                                  return 'from-blue-50 via-cyan-50 to-teal-50 border-blue-200 shadow-blue-100/50';
+                                case 'pulse rate':
+                                case 'vibration speed':
+                                case 'charging time':
+                                  return 'from-amber-50 via-orange-50 to-yellow-50 border-amber-200 shadow-amber-100/50';
+                                case 'battery life':
+                                  return 'from-emerald-50 via-green-50 to-teal-50 border-emerald-200 shadow-emerald-100/50';
+                                case 'weight':
+                                case 'dimensions':
+                                  return 'from-violet-50 via-purple-50 to-indigo-50 border-violet-200 shadow-violet-100/50';
+                                case 'certifications':
+                                  return 'from-rose-50 via-pink-50 to-red-50 border-rose-200 shadow-rose-100/50';
+                                default:
+                                  return 'from-slate-50 via-gray-50 to-zinc-50 border-slate-200 shadow-slate-100/50';
+                              }
+                            };
+
+                            // Add progress bars for certain specs
+                            const getProgressBar = (specKey: string, specValue: string) => {
+                              if (specKey.toLowerCase() === 'battery life') {
+                                const days = parseInt(specValue.split(' ')[0]);
+                                const percentage = Math.min((days / 30) * 100, 100);
+                                return (
+                                  <div className="w-full bg-white/50 rounded-full h-2 mt-3 overflow-hidden">
+                                    <div
+                                      className="h-full bg-gradient-to-r from-emerald-400 to-green-500 rounded-full transition-all duration-1000 ease-out"
+                                      style={{ width: `${percentage}%` }}
+                                    ></div>
+                                  </div>
+                                );
+                              }
+                              return null;
+                            };
+
+                            return (
+                              <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                transition={{
+                                  delay: index * 0.15,
+                                  type: 'spring',
+                                  stiffness: 100,
+                                  damping: 15
+                                }}
+                                className={`group relative p-6 bg-gradient-to-br ${getSpecColor(key)} rounded-2xl border-2 hover:border-opacity-80 transition-all duration-500 hover:shadow-xl hover:shadow-current/20 hover:-translate-y-1 overflow-hidden`}
+                              >
+                                {/* Subtle background pattern */}
+                                <div className="absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+                                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.3)_1px,transparent_0)] bg-[length:20px_20px]"></div>
+                                </div>
+
+                                <div className="relative z-10">
+                                  <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-4">
+                                      <div className="w-12 h-12 bg-white/80 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                        <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
+                                          {getSpecIcon(key)}
+                                        </span>
+                                      </div>
+                                      <div>
+                                        <span className="font-bold text-gray-800 text-sm uppercase tracking-wider block leading-tight">
+                                          {key}
+                                        </span>
+                                        <div className="w-8 h-0.5 bg-gradient-to-r from-current to-transparent rounded-full opacity-60"></div>
+                                      </div>
+                                    </div>
+                                    <div className="text-right">
+                                      <span className="text-xl font-black text-gray-900 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-xl shadow-lg border border-white/50 group-hover:shadow-xl transition-all duration-300">
+                                        {value}
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  {/* Progress bar for applicable specs */}
+                                  {getProgressBar(key, value)}
+
+                                  {/* Decorative corner accent */}
+                                  <div className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-current opacity-20 rounded-tr-lg"></div>
+                                </div>
+                              </motion.div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Enhanced Additional Info Section */}
+                        <div className="border-t border-gray-300/50 pt-8">
+                          <div className="text-center mb-6">
+                            <h4 className="text-lg font-bold text-gray-800 mb-2">Quality Assurance</h4>
+                            <p className="text-gray-600 text-sm">Built to exceed industry standards</p>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <motion.div
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ delay: 0.8 }}
+                              className="group bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-200/50 hover:shadow-xl hover:border-purple-300/50 transition-all duration-500 hover:-translate-y-1"
+                            >
+                              <div className="text-center">
+                                <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                  <span className="text-3xl">🛡️</span>
+                                </div>
+                                <h5 className="font-bold text-gray-800 mb-2">Medical Grade</h5>
+                                <p className="text-sm text-gray-600 leading-relaxed">Precision-engineered with healthcare standards</p>
+                                <div className="w-full h-1 bg-gradient-to-r from-purple-200 to-indigo-200 rounded-full mt-4 opacity-50"></div>
+                              </div>
+                            </motion.div>
+
+                            <motion.div
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ delay: 0.9 }}
+                              className="group bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-200/50 hover:shadow-xl hover:border-blue-300/50 transition-all duration-500 hover:-translate-y-1"
+                            >
+                              <div className="text-center">
+                                <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                  <span className="text-3xl">🌍</span>
+                                </div>
+                                <h5 className="font-bold text-gray-800 mb-2">Global Certified</h5>
+                                <p className="text-sm text-gray-600 leading-relaxed">CE, RoHS, and international safety standards</p>
+                                <div className="w-full h-1 bg-gradient-to-r from-blue-200 to-cyan-200 rounded-full mt-4 opacity-50"></div>
+                              </div>
+                            </motion.div>
+
+                            <motion.div
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ delay: 1.0 }}
+                              className="group bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-200/50 hover:shadow-xl hover:border-emerald-300/50 transition-all duration-500 hover:-translate-y-1"
+                            >
+                              <div className="text-center">
+                                <div className="w-16 h-16 bg-gradient-to-br from-emerald-100 to-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                  <span className="text-3xl">🚀</span>
+                                </div>
+                                <h5 className="font-bold text-gray-800 mb-2">Future Ready</h5>
+                                <p className="text-sm text-gray-600 leading-relaxed">Latest technology for optimal performance</p>
+                                <div className="w-full h-1 bg-gradient-to-r from-emerald-200 to-green-200 rounded-full mt-4 opacity-50"></div>
+                              </div>
+                            </motion.div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Usage Instructions Card */}
+                    <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-6 shadow-lg border border-orange-100">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg">
+                          <Target className="w-5 h-5 text-white" />
+                        </div>
+                        How to Use
+                      </h3>
+                      <div className="bg-white/80 rounded-xl p-6 border border-orange-200 shadow-sm">
+                        <p className="text-gray-700 leading-relaxed text-base">{showLongDescription.longDescription.usage}</p>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <button
+                          onClick={() => {
+                            addItem({
+                              id: showLongDescription.id,
+                              name: showLongDescription.name,
+                              price: showLongDescription.price,
+                              image: showLongDescription.image
+                            })
+                            openCart()
+                            setShowLongDescription(null)
+                          }}
+                          className="flex-1 bg-gradient-to-r from-primary via-secondary to-primary bg-size-200 bg-pos-0 hover:bg-pos-100 text-white py-4 px-8 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-500 flex items-center justify-center gap-3 group overflow-hidden relative"
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                          <ShoppingCart className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
+                          <span className="relative">Add to Cart - {showLongDescription.price} JOD</span>
+                        </button>
+                        <button
+                          onClick={() => setShowLongDescription(null)}
+                          className="px-8 py-4 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 font-semibold flex items-center justify-center gap-2"
+                        >
+                          <X className="w-5 h-5" />
+                          Close
+                        </button>
+                      </div>
+
+                      {/* Additional Info */}
+                      <div className="mt-6 pt-6 border-t border-gray-200">
+                        <div className="flex items-center justify-center gap-6 text-sm text-gray-600">
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span>In Stock</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span>Free Shipping</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                            <span>30-Day Returns</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence> */
+
+      {/* Toast Notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-4 right-4 z-50"
+          >
+            <div className={`flex items-center gap-3 px-6 py-4 rounded-lg shadow-lg ${
+              toast.type === 'success' 
+                ? 'bg-green-500 text-white' 
+                : 'bg-red-500 text-white'
+            }`}>
+              {toast.type === 'success' ? (
+                <Check className="w-5 h-5" />
+              ) : (
+                <X className="w-5 h-5" />
+              )}
+              <span className="font-semibold">{toast.message}</span>
+              <button
+                onClick={() => setToast(null)}
+                className="ml-2 hover:bg-white/20 rounded-full p-1 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Cart Sidebar */}
+      <CartSidebar />
+    </div>
+  )
+}
