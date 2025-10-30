@@ -11,7 +11,7 @@ const products = [
     id: 'fx3',
     name: 'Dentrax FX3',
     tagline: 'Floss with Power. Smile with Confidence.',
-    price: '55 JOD',
+    price: '89 JD',
     image: '/images/FX3.webp',
     highlights: [
       '3 Pressure Modes: Soft • Normal • Power',
@@ -30,7 +30,7 @@ const products = [
     id: 'tb3-pro',
     name: 'Dentrax TB3 Pro',
     tagline: 'Professional Cleaning. Everyday Comfort.',
-    price: '45 JOD',
+    price: '44.5 JD',
     image: '/images/TB3PRO.webp',
     highlights: [
       '40,000 Sonic Vibrations per Minute',
@@ -49,7 +49,7 @@ const products = [
     id: 'tb3-light',
     name: 'Dentrax TB3 Light',
     tagline: 'Lightweight. Powerful. Travel-Ready.',
-    price: '35 JOD',
+    price: '18.5 JD',
     image: '/images/TP3LIGHT.jpg',
     highlights: [
       '30,000 Sonic Vibrations per Minute',
@@ -103,7 +103,7 @@ const ProductLine = () => {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: index * 0.2 }}
-            className={`relative group ${product.featured ? 'lg:scale-105 lg:z-10' : ''}`}
+            className="relative group h-full"
           >
             {product.featured && (
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-20">
@@ -113,9 +113,9 @@ const ProductLine = () => {
               </div>
             )}
 
-            <div className={`relative bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 group-hover:shadow-2xl transition-all duration-500 ${product.featured ? 'ring-2 ring-primary/20' : ''}`}>
+            <div className={`relative bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 group-hover:shadow-2xl transition-all duration-500 h-full flex flex-col ${product.featured ? 'ring-2 ring-primary/20' : ''}`}>
               {/* Product Image */}
-              <div className="relative h-64 bg-gradient-to-br from-gray-50 to-white p-8 flex items-center justify-center">
+              <div className="relative h-64 bg-gradient-to-br from-gray-50 to-white p-8 flex items-center justify-center flex-shrink-0">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-t-3xl"></div>
                 <Image
                   src={product.image}
@@ -124,21 +124,21 @@ const ProductLine = () => {
                   height={200}
                   className="relative z-10 object-contain"
                 />
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-4 right-4 z-20">
                   <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-lg">
                     <product.icon className="w-6 h-6 text-white" />
                   </div>
                 </div>
                 {/* Clinical badge */}
-                <div className="absolute bottom-4 left-4">
-                  <div className="bg-medical/10 text-medical px-3 py-1 rounded-full text-xs font-semibold">
+                <div className="absolute bottom-4 left-4 z-20">
+                  <div className="bg-medical/10 text-medical px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-medical/20">
                     Clinically Tested
                   </div>
                 </div>
               </div>
 
               {/* Product Content */}
-              <div className="p-8">
+              <div className="p-8 flex-grow flex flex-col">
                 <div className="mb-4">
                   <h3 className="text-2xl font-bold text-text mb-2">{product.name}</h3>
                   <p className="text-primary font-bold text-xl">{product.price}</p>
@@ -148,7 +148,7 @@ const ProductLine = () => {
                 <p className="text-gray-700 mb-6 leading-relaxed">{product.description}</p>
 
                 {/* Highlights */}
-                <div className="space-y-3 mb-8">
+                <div className="space-y-3 mb-8 flex-grow">
                   {product.highlights.slice(0, 4).map((highlight, idx) => (
                     <div key={idx} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-medical mt-0.5 flex-shrink-0" />

@@ -44,7 +44,7 @@ const DesignFocus = () => (
         >
           <div className="relative">
             <Image
-              src="/dentrax1.webp"
+              src="/images/33.png"
               alt="FX3 Design"
               width={500}
               height={500}

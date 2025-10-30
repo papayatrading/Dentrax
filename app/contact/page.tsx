@@ -5,6 +5,7 @@ import { Mail, Phone, MessageCircle, Clock, Send, User, MessageSquare, ArrowLeft
 import Link from 'next/link'
 import { useState } from 'react'
 import Header from '../../components/Header'
+import { CartSidebar } from '../components/CartSidebar'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -408,6 +409,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      <CartSidebar />
     </div>
   )
 }

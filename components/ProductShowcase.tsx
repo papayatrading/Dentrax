@@ -22,7 +22,7 @@ const ProductShowcase = () => (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,102,204,0.1),transparent_50%)] rounded-3xl"></div>
 
             <Image
-              src="/dentrax2.webp"
+              src="/images/488259861_1275485527582851_8143166211867248835_n.jpg"
               alt="Dentrax FX3 Professional Design"
               width={500}
               height={500}

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Shield, Lock, Eye, FileText, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import Header from '../../components/Header'
+import { CartSidebar } from '../components/CartSidebar'
 
 const PrivacyPolicy = () => {
   return (
@@ -232,6 +233,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </section>
+      <CartSidebar />
     </div>
   )
 }

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ShoppingCart } from 'lucide-react'
 import { useCart } from '../app/contexts/CartContext'
 
@@ -18,12 +19,14 @@ const Header = ({ currentPage = '' }: HeaderProps) => {
         <div className="flex items-center justify-between">
           <Link href="/" className="group">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
-                <span className="text-white font-bold text-lg">D</span>
-              </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Dentrax
-              </span>
+              <Image 
+                src="/images/Dentraxlogo.webp" 
+                alt="Dentrax Logo" 
+                width={150} 
+                height={40}
+                className="h-10 w-auto transition-transform duration-200 group-hover:scale-105"
+                priority
+              />
             </div>
           </Link>
 
@@ -63,17 +66,14 @@ const Header = ({ currentPage = '' }: HeaderProps) => {
 
             <button
               onClick={openCart}
-              className="relative p-3 bg-gradient-to-r from-primary/10 to-secondary/10 hover:from-primary/20 hover:to-secondary/20 rounded-2xl transition-all duration-300 group"
+              className="relative p-3 bg-gradient-to-r from-primary/10 to-secondary/10 hover:from-primary/20 hover:to-secondary/20 active:from-primary/30 active:to-secondary/30 active:scale-95 rounded-2xl transition-all duration-200 group shadow-md hover:shadow-lg"
+              aria-label="Open shopping cart"
             >
-              <ShoppingCart className="w-6 h-6 text-primary group-hover:scale-110 transition-transform duration-300" />
+              <ShoppingCart className="w-6 h-6 text-primary group-hover:scale-105 group-active:scale-100 transition-transform duration-200" />
               {getTotalItems() > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg"
-                >
+                <span className="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
                   {getTotalItems()}
-                </motion.span>
+                </span>
               )}
             </button>
           </div>

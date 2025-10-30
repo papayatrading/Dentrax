@@ -1,3 +1,5 @@
+'use client'
+
 import Hero from '../components/Hero'
 import AboutDentrax from '../components/AboutDentrax'
 import ProductLine from '../components/ProductLine'
@@ -12,6 +14,7 @@ import FAQ from '../components/FAQ'
 import CTASection from '../components/CTASection'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import { CartSidebar } from './components/CartSidebar'
 
 export default function Home() {
   return (
@@ -30,6 +33,7 @@ export default function Home() {
       <FAQ />
       <CTASection />
       <Footer />
+      <CartSidebar />
     </div>
   )
 }

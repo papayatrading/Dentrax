@@ -14,8 +14,8 @@ const products = [
     id: 'fx3',
     name: 'Dentrax FX3',
     tagline: 'Floss with Power. Smile with Confidence.',
-    price: 55,
-    originalPrice: 75,
+    price: 89,
+    originalPrice: 128,
     image: '/images/FX3.webp',
     rating: 4.8,
     reviews: 1247,
@@ -70,8 +70,8 @@ const products = [
     id: 'tb3-pro',
     name: 'Dentrax TB3 Pro',
     tagline: 'Professional Cleaning. Everyday Comfort.',
-    price: 45,
-    originalPrice: 60,
+    price: 44.5,
+    originalPrice: 89,
     image: '/images/TB3PRO.webp',
     rating: 4.7,
     reviews: 892,
@@ -125,8 +125,8 @@ const products = [
     id: 'tb3-light',
     name: 'Dentrax TB3 Light',
     tagline: 'Lightweight. Powerful. Travel-Ready.',
-    price: 35,
-    originalPrice: 40,
+    price: 18.5,
+    originalPrice: 39,
     image: '/images/TP3LIGHT.jpg',
     rating: 4.6,
     reviews: 654,
@@ -188,6 +188,7 @@ export default function ShopPage() {
   const [showLongDescription, setShowLongDescription] = useState<typeof products[0] | null>(null)
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [isAddingToCart, setIsAddingToCart] = useState<string | null>(null)
+  const [wishlist, setWishlist] = useState<string[]>([])
   const { addItem, openCart, getTotalItems } = useCart()
 
   const showToast = (message: string, type: 'success' | 'error' = 'success') => {
@@ -211,6 +212,19 @@ export default function ShopPage() {
     setIsAddingToCart(null)
     showToast(`${product.name} added to cart!`, 'success')
     openCart()
+  }
+
+  const toggleWishlist = (productId: string, productName: string) => {
+    setWishlist(prev => {
+      const isInWishlist = prev.includes(productId)
+      if (isInWishlist) {
+        showToast(`${productName} removed from wishlist`, 'success')
+        return prev.filter(id => id !== productId)
+      } else {
+        showToast(`${productName} added to wishlist!`, 'success')
+        return [...prev, productId]
+      }
+    })
   }
 
   const filteredProducts = products
@@ -249,47 +263,17 @@ export default function ShopPage() {
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent">
           <div className="absolute inset-0 bg-black/20"></div>
-          {/* Animated background elements */}
-          <motion.div
-            animate={{
-              rotate: 360,
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
-              scale: { duration: 4, repeat: Infinity, ease: 'easeInOut' }
-            }}
-            className="absolute top-10 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl"
-          />
-          <motion.div
-            animate={{
-              rotate: -360,
-              scale: [1.1, 1, 1.1],
-            }}
-            transition={{
-              rotate: { duration: 25, repeat: Infinity, ease: 'linear' },
-              scale: { duration: 5, repeat: Infinity, ease: 'easeInOut' }
-            }}
-            className="absolute bottom-10 left-10 w-40 h-40 bg-white/5 rounded-full blur-xl"
-          />
+          {/* Static background elements */}
+          <div className="absolute top-10 right-10 w-32 h-32 bg-white/10 rounded-full blur-xl" />
+          <div className="absolute bottom-10 left-10 w-40 h-40 bg-white/5 rounded-full blur-xl" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full text-white/90 text-sm font-medium mb-8 border border-white/20"
-            >
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full text-white/90 text-sm font-medium mb-8 border border-white/20">
               <Award className="w-4 h-4" />
               Professional Oral Care Collection
-            </motion.div>
+            </div>
 
             <h1 className="text-6xl md:text-7xl font-black text-white mb-6 leading-tight">
               Shop <span className="bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">Premium</span> Devices
@@ -298,12 +282,7 @@ export default function ShopPage() {
               Discover our complete range of clinically proven oral care devices, engineered for superior performance and lasting results.
             </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-wrap justify-center gap-6 text-white/80"
-            >
+            <div className="flex flex-wrap justify-center gap-6 text-white/80">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                 <Check className="w-4 h-4 text-green-400" />
                 <span className="text-sm font-medium">Clinically Tested</span>
@@ -316,19 +295,15 @@ export default function ShopPage() {
                 <Check className="w-4 h-4 text-green-400" />
                 <span className="text-sm font-medium">30-Day Guarantee</span>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Modern Filters and Search */}
       <section className="py-12 bg-white/80 backdrop-blur-md border-b border-white/20 relative z-10">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-6xl mx-auto"
-          >
+          <div className="max-w-6xl mx-auto">
             <div className="flex flex-col lg:flex-row gap-8 items-center justify-between">
               {/* Search */}
               <div className="relative flex-1 max-w-md group">
@@ -390,12 +365,7 @@ export default function ShopPage() {
 
             {/* Active Filters Display */}
             {(selectedCategory !== 'All' || searchQuery) && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="mt-6 flex items-center gap-3 flex-wrap"
-              >
+              <div className="mt-6 flex items-center gap-3 flex-wrap">
                 <span className="text-sm font-medium text-gray-600">Active filters:</span>
                 {selectedCategory !== 'All' && (
                   <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
@@ -419,50 +389,39 @@ export default function ShopPage() {
                     </button>
                   </span>
                 )}
-              </motion.div>
+              </div>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Modern Products Grid */}
       <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 via-primary to-secondary bg-clip-text text-transparent mb-4">
               Premium Collection
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Discover our complete range of professional-grade oral care devices
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {filteredProducts.map((product, index) => (
-              <motion.div
+              <div
                 key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                whileHover={{ y: -8 }}
                 className="group relative"
               >
                 {/* Gradient Background */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${product.color} rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500`}></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${product.color} rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-300`}></div>
 
                 {/* Card */}
-                <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 border border-white/50 backdrop-blur-sm">
+                <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-300 border border-white/50 backdrop-blur-sm">
                   {/* Product Image */}
                   <div className="relative h-72 bg-gradient-to-br from-gray-50 to-white p-8 flex items-center justify-center overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="group-hover:scale-105 transition-transform duration-300">
                       <Image
                         src={product.image}
                         alt={product.name}
@@ -470,25 +429,27 @@ export default function ShopPage() {
                         height={280}
                         className="relative z-10 object-contain drop-shadow-lg"
                       />
-                    </motion.div>
+                    </div>
 
                     {/* Badges */}
                     {product.featured && (
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-2xl text-sm font-bold shadow-lg z-20"
-                      >
+                      <div className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-2xl text-sm font-bold shadow-lg z-20">
                         ⭐ Featured
-                      </motion.div>
+                      </div>
                     )}
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="absolute top-4 right-4 p-3 bg-white/90 backdrop-blur-md rounded-2xl hover:bg-white transition-all duration-300 shadow-lg group-hover:shadow-xl z-20"
+                    <button 
+                      onClick={() => toggleWishlist(product.id, product.name)}
+                      className="absolute top-4 right-4 p-3 bg-white/90 backdrop-blur-md rounded-2xl hover:bg-white transition-all duration-200 shadow-lg group-hover:shadow-xl z-20 hover:scale-110 active:scale-95"
+                      aria-label={wishlist.includes(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
                     >
-                      <Heart className="w-5 h-5 text-gray-600 group-hover:text-red-500 transition-colors" />
-                    </motion.button>
+                      <Heart 
+                        className={`w-5 h-5 transition-colors ${
+                          wishlist.includes(product.id) 
+                            ? 'text-red-500 fill-red-500' 
+                            : 'text-gray-600 hover:text-red-500'
+                        }`} 
+                      />
+                    </button>
 
                     {/* Stock Status */}
                     <div className="absolute bottom-4 left-4 z-20">
@@ -525,10 +486,10 @@ export default function ShopPage() {
 
                     {/* Pricing */}
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl font-black text-primary">{product.price} JOD</span>
+                      <span className="text-3xl font-black text-primary">{product.price} JD</span>
                       {product.originalPrice > product.price && (
                         <div className="flex flex-col">
-                          <span className="text-lg text-gray-500 line-through">{product.originalPrice} JOD</span>
+                          <span className="text-lg text-gray-500 line-through">{product.originalPrice} JD</span>
                           <span className="text-sm font-semibold text-green-600">
                             Save {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
                           </span>
@@ -554,52 +515,40 @@ export default function ShopPage() {
 
                     {/* Action Buttons */}
                     <div className="flex gap-4">
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                      <button
                         onClick={() => handleAddToCart(product)}
                         disabled={isAddingToCart === product.id || !product.inStock}
-                        className="flex-1 bg-gradient-to-r from-primary via-secondary to-primary text-white py-4 px-6 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none overflow-hidden group relative"
+                        className="flex-1 bg-gradient-to-r from-primary via-secondary to-primary text-white py-4 px-6 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none overflow-hidden group relative"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                        <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span className="relative flex items-center justify-center gap-3">
                           {isAddingToCart === product.id ? (
-                            <motion.div
-                              animate={{ rotate: 360 }}
-                              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                              className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
-                            />
+                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                           ) : (
                             <>
-                              <ShoppingCart className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                              <ShoppingCart className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
                               Add to Cart
                             </>
                           )}
                         </span>
-                      </motion.button>
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setQuickViewProduct(product)}
-                        className="px-6 py-4 border-2 border-primary/20 text-primary rounded-2xl hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 font-bold shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                      </button>
+                      <Link
+                        href={`/product/${product.id}`}
+                        className="px-6 py-4 border-2 border-primary/20 text-primary rounded-2xl hover:bg-primary/5 hover:border-primary/40 transition-all duration-200 font-bold shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                       >
                         <Award className="w-5 h-5" />
-                        Description
-                      </motion.button>
+                        View Details
+                      </Link>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Modern Empty State */}
           {filteredProducts.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-20"
-            >
+            <div className="text-center py-20">
               <div className="max-w-md mx-auto">
                 <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl flex items-center justify-center mx-auto mb-6">
                   <Search className="w-12 h-12 text-gray-400" />
@@ -614,12 +563,12 @@ export default function ShopPage() {
                     setSelectedCategory('All')
                     setSortBy('Featured')
                   }}
-                  className="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
                 >
                   Clear Filters
                 </button>
               </div>
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
@@ -768,9 +717,9 @@ export default function ShopPage() {
                 <div className="space-y-6">
                   <div>
                     <h2 className="text-3xl font-bold text-gray-900 mb-2">{quickViewProduct.name}</h2>
-                    <p className="text-xl text-primary font-semibold">{quickViewProduct.price} JOD</p>
+                    <p className="text-xl text-primary font-semibold">{quickViewProduct.price} JD</p>
                     {quickViewProduct.originalPrice > quickViewProduct.price && (
-                      <p className="text-lg text-gray-500 line-through">{quickViewProduct.originalPrice} JOD</p>
+                      <p className="text-lg text-gray-500 line-through">{quickViewProduct.originalPrice} JD</p>
                     )}
                     <div className="flex items-center gap-2 mt-2">
                       <div className="flex">
@@ -901,9 +850,9 @@ export default function ShopPage() {
                           </div>
                         </div>
                         <div className="text-center">
-                          <p className="text-3xl font-bold text-primary">{showLongDescription.price} JOD</p>
+                          <p className="text-3xl font-bold text-primary">{showLongDescription.price} JD</p>
                           {showLongDescription.originalPrice > showLongDescription.price && (
-                            <p className="text-lg text-gray-500 line-through">{showLongDescription.originalPrice} JOD</p>
+                            <p className="text-lg text-gray-500 line-through">{showLongDescription.originalPrice} JD</p>
                           )}
                         </div>
                       </div>
@@ -1006,7 +955,7 @@ export default function ShopPage() {
                         className="flex-1 bg-gradient-to-r from-primary to-secondary text-white py-4 px-8 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3"
                       >
                         <ShoppingCart className="w-6 h-6" />
-                        Add to Cart - {showLongDescription.price} JOD
+                        Add to Cart - {showLongDescription.price} JD
                       </button>
                       <button
                         onClick={() => setShowLongDescription(null)}

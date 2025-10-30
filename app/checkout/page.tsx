@@ -7,6 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '../contexts/CartContext'
 import Header from '../../components/Header'
+import { CartSidebar } from '../components/CartSidebar'
 
 const Checkout = () => {
   const { state, clearCart } = useCart()
@@ -611,6 +612,7 @@ const Checkout = () => {
           </>
         )}
       </AnimatePresence>
+      <CartSidebar />
     </div>
   )
 }
