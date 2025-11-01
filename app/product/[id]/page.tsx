@@ -3,15 +3,15 @@
 import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ShoppingCart, Heart, Shield, Truck, RotateCcw, Award, Check, Star, ChevronDown, Package, Zap, Droplets } from 'lucide-react'
 import Header from '../../../components/Header'
 import Footer from '../../../components/Footer'
 import { useCart } from '../../contexts/CartContext'
 import { CartSidebar } from '../../components/CartSidebar'
 
-// Product data (same as shop page)
-const products = [
+// Fallback product data
+const fallbackProducts = [
   {
     id: 'fx3',
     name: 'Dentrax FX3',
@@ -250,7 +250,7 @@ const products = [
     tagline: 'Lightweight. Powerful. Travel-Ready.',
     price: 18.5,
     originalPrice: 39,
-    image: '/images/TP3LIGHT.jpg',
+    image: '/images/tb3lite-package.png',
     rating: 4.6,
     reviews: 654,
     inStock: true,
@@ -258,7 +258,7 @@ const products = [
     sku: 'DEN-TB3L-001',
     warranty: '24 months',
     shipping: 'Free shipping on orders over JD 50',
-    gallery: ['/images/TP3LIGHT.jpg', '/images/TP3LIGHT.jpg'],
+    gallery: ['/images/TP3LIGHT.jpg'],
     highlights: [
       '30,000 Sonic Vibrations per Minute',
       '2 Modes: Standard • Gentle',
@@ -343,6 +343,8 @@ const products = [
 export default function ProductDetailPage() {
   const params = useParams()
   const { addItem } = useCart()
+  const [products, setProducts] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('description')
@@ -350,7 +352,37 @@ export default function ProductDetailPage() {
   const [isAddingToCart, setIsAddingToCart] = useState(false)
   const [isInWishlist, setIsInWishlist] = useState(false)
 
-  const product = products.find(p => p.id === params.id)
+  // Fetch products from API
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true)
+        const response = await fetch('/api/products')
+        const data = await response.json()
+        setProducts(data)
+      } catch (error) {
+        console.error('Failed to fetch products:', error)
+        // Use fallback products if API fails
+        setProducts(fallbackProducts as any)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchProducts()
+  }, [])
+
+  const product = products.find((p: any) => p.id === params.id)
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading product...</p>
+        </div>
+      </div>
+    )
+  }
 
   if (!product) {
     return (
@@ -426,25 +458,18 @@ export default function ProductDetailPage() {
 
               {/* Thumbnail Gallery */}
               <div className="grid grid-cols-4 gap-4">
-                {product.gallery.map((img, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`relative bg-gray-50 rounded-xl p-4 transition-all duration-200 border-2 ${
-                      selectedImage === index
-                        ? 'border-primary shadow-lg scale-105'
-                        : 'border-gray-200 hover:border-primary/50'
-                    }`}
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} view ${index + 1}`}
-                      width={100}
-                      height={100}
-                      className="w-full h-auto object-contain"
-                    />
-                  </button>
-                ))}
+                <button
+                  onClick={() => setSelectedImage(0)}
+                  className="relative bg-gray-50 rounded-xl p-4 transition-all duration-200 border-2 border-primary shadow-lg scale-105"
+                >
+                  <Image
+                    src={product.gallery[0]}
+                    alt={`${product.name} view 1`}
+                    width={100}
+                    height={100}
+                    className="w-full h-auto object-cover"
+                  />
+                </button>
               </div>
 
               {/* Trust Badges */}

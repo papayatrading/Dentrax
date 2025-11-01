@@ -85,7 +85,7 @@ const PrivacyPolicy = () => {
               className="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-8"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-sky-400 to-cyan-500 rounded-2xl flex items-center justify-center">
                   <Eye className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-3xl font-bold text-text">Information We Collect</h2>
@@ -141,7 +141,7 @@ const PrivacyPolicy = () => {
                   <h4 className="font-semibold text-text mb-3">Service Provision</h4>
                   <p className="text-gray-700 text-sm">To provide, maintain, and improve our products and services</p>
                 </div>
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl">
+                <div className="bg-gradient-to-br from-sky-50 to-cyan-50 p-6 rounded-2xl">
                   <h4 className="font-semibold text-text mb-3">Communication</h4>
                   <p className="text-gray-700 text-sm">To communicate with you about updates, support, and marketing</p>
                 </div>

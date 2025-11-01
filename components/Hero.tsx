@@ -27,7 +27,7 @@ const Hero = () => (
               Smile with <span className="text-medical">Confidence</span>.
             </h1>
             <p className="text-xl text-gray-600 leading-relaxed mb-8 max-w-lg">
-              Discover the next generation of oral care — engineered by Dentrax to deliver professional cleaning at home.
+              Dentrax, where innovation meets oral care excellence. We are a proud creation of Gianta Ltd, specializing in groundbreaking oral care solutions. Elevate your smile and embrace a new standard of dental health with our flagship products - the FX3 Water Flosser and the TB3 Electric Toothbrush.
             </p>
           </div>
 

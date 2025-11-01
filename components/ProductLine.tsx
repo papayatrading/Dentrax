@@ -60,7 +60,7 @@ const products = [
     ],
     description: 'Small in size, big in performance. TB3 Light is designed for travel, offering effortless cleaning wherever you go — powered by Dentrax innovation.',
     icon: Battery,
-    color: 'from-green-500 to-emerald-600',
+    color: 'from-sky-400 to-cyan-500',
     featured: false
   }
 ]

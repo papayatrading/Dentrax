@@ -22,7 +22,7 @@ const ProductShowcase = () => (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,102,204,0.1),transparent_50%)] rounded-3xl"></div>
 
             <Image
-              src="/images/488259861_1275485527582851_8143166211867248835_n.jpg"
+              src="/images/dentrax-website1.png"
               alt="Dentrax FX3 Professional Design"
               width={500}
               height={500}
@@ -91,7 +91,7 @@ const ProductShowcase = () => (
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="flex items-start gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
+                className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
               >
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                   <feature.icon className="w-5 h-5 text-primary" />

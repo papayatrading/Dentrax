@@ -1,9 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { Sparkles, Heart, Shield, CheckCircle } from 'lucide-react'
 
 const Benefits = () => (
-  <section className="py-24 bg-clean">
+  <section className="py-24 bg-white">
     <div className="container mx-auto px-4">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -20,62 +21,78 @@ const Benefits = () => (
         <div className="w-16 h-1 bg-primary mx-auto mt-6"></div>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          whileHover={{ scale: 1.02, y: -5 }}
-          className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-        >
-          <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
-            <div className="w-8 h-8 bg-primary rounded-lg"></div>
-          </div>
-          <h3 className="text-2xl font-bold text-text mb-4">99.9% Plaque Removal</h3>
-          <p className="text-gray-600 leading-relaxed">Superior to manual brushing alone, delivering professional-grade cleaning results at home.</p>
-        </motion.div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
+        <div>
+          <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ scale: 1.02, x: 8 }}
+              className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
+            >
+              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-text mb-2">99.9% Plaque Removal</h3>
+                <p className="text-gray-600 leading-relaxed">Superior to manual brushing alone, delivering professional-grade cleaning results at home.</p>
+              </div>
+            </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          whileHover={{ scale: 1.02, y: -5 }}
-          className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-        >
-          <div className="w-16 h-16 bg-medical/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-medical/20 transition-colors duration-300">
-            <div className="w-8 h-8 bg-medical rounded-lg"></div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ scale: 1.02, x: 8 }}
+              className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
+            >
+              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <Heart className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-text mb-2">Healthier Gums in 2 Weeks</h3>
+                <p className="text-gray-600 leading-relaxed">Clinical studies show significant improvement in gum health and reduction in inflammation.</p>
+              </div>
+            </motion.div>
           </div>
-          <h3 className="text-2xl font-bold text-text mb-4">Healthier Gums in 2 Weeks</h3>
-          <p className="text-gray-600 leading-relaxed">Clinical studies show significant improvement in gum health and reduction in inflammation.</p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          whileHover={{ scale: 1.02, y: -5 }}
-          className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-        >
-          <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary/20 transition-colors duration-300">
-            <div className="w-8 h-8 bg-secondary rounded-lg"></div>
-          </div>
-          <h3 className="text-2xl font-bold text-text mb-4">Reduces Bad Breath</h3>
-          <p className="text-gray-600 leading-relaxed">Eliminates buildup and odor-causing bacteria for fresher breath throughout the day.</p>
-        </motion.div>
+        <div>
+          <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              whileHover={{ scale: 1.02, x: 8 }}
+              className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
+            >
+              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <Shield className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-text mb-2">Reduces Bad Breath</h3>
+                <p className="text-gray-600 leading-relaxed">Eliminates buildup and odor-causing bacteria for fresher breath throughout the day.</p>
+              </div>
+            </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          whileHover={{ scale: 1.02, y: -5 }}
-          className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-        >
-          <div className="w-16 h-16 bg-trust/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-trust/20 transition-colors duration-300">
-            <div className="w-8 h-8 bg-trust rounded-lg"></div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              whileHover={{ scale: 1.02, x: 8 }}
+              className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
+            >
+              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-text mb-2">Complements Your Routine</h3>
+                <p className="text-gray-600 leading-relaxed">Works perfectly with brushing and traditional flossing for comprehensive oral care.</p>
+              </div>
+            </motion.div>
           </div>
-          <h3 className="text-2xl font-bold text-text mb-4">Complements Your Routine</h3>
-          <p className="text-gray-600 leading-relaxed">Works perfectly with brushing and traditional flossing for comprehensive oral care.</p>
-        </motion.div>
+        </div>
       </div>
 
       {/* Clinical evidence section */}

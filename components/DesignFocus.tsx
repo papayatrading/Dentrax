@@ -13,14 +13,8 @@ const designFeatures = [
 ]
 
 const DesignFocus = () => (
-  <section className="py-24 bg-gradient-to-br from-white via-gray-50 to-blue-50 relative overflow-hidden">
-    {/* Background decoration */}
-    <div className="absolute inset-0 opacity-5">
-      <div className="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-200 rounded-full blur-3xl"></div>
-    </div>
-
-    <div className="container mx-auto px-4 relative z-10">
+  <section className="py-24 bg-white">
+    <div className="container mx-auto px-4">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -35,16 +29,15 @@ const DesignFocus = () => (
         </p>
       </motion.div>
 
-      <div className="flex flex-col lg:flex-row items-center gap-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="lg:w-1/2"
         >
           <div className="relative">
             <Image
-              src="/images/33.png"
+              src="/images/dentrax-website.png"
               alt="FX3 Design"
               width={500}
               height={500}
@@ -58,9 +51,8 @@ const DesignFocus = () => (
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="lg:w-1/2"
         >
-          <div className="space-y-6">
+          <div className="space-y-4">
             {designFeatures.map((feature, index) => (
               <motion.div
                 key={index}
@@ -68,10 +60,10 @@ const DesignFocus = () => (
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
                 whileHover={{ scale: 1.02, x: 8 }}
-                className="flex items-start gap-4 p-4 rounded-xl bg-white/60 backdrop-blur-sm border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="flex items-center gap-4 p-4 rounded-xl hover:bg-clean transition-colors duration-300"
               >
-                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-accent to-blue-500 rounded-lg flex items-center justify-center shadow-md">
-                  <feature.icon className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <feature.icon className="w-5 h-5 text-primary" />
                 </div>
                 <div className="flex-1">
                   <p className="text-gray-800 font-medium leading-relaxed">{feature.text}</p>

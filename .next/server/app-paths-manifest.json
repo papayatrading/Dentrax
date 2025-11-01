@@ -1,7 +1,6 @@
 {
-  "/page": "app/page.js",
+  "/api/orders/route": "app/api/orders/route.js",
   "/shop/page": "app/shop/page.js",
-  "/product/[id]/page": "app/product/[id]/page.js",
-  "/checkout/page": "app/checkout/page.js",
-  "/contact/page": "app/contact/page.js"
+  "/admin/page": "app/admin/page.js",
+  "/admin/orders/page": "app/admin/orders/page.js"
 }

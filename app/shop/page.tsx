@@ -170,7 +170,7 @@ const products = [
       usage: 'The TB3 Light folds for compact storage. Unfold, wet the brush head, apply toothpaste, and select your mode. Brush for 2 minutes with the built-in timer. The travel case doubles as a charging station for ultimate convenience.'
     },
     icon: Target,
-    color: 'from-green-500 to-emerald-600',
+    color: 'from-sky-400 to-cyan-500',
     featured: false,
     inStock: true,
     category: 'Travel Toothbrush'
@@ -189,11 +189,27 @@ export default function ShopPage() {
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [isAddingToCart, setIsAddingToCart] = useState<string | null>(null)
   const [wishlist, setWishlist] = useState<string[]>([])
+  const [subscribeEmail, setSubscribeEmail] = useState('')
   const { addItem, openCart, getTotalItems } = useCart()
 
   const showToast = (message: string, type: 'success' | 'error' = 'success') => {
     setToast({ message, type })
     setTimeout(() => setToast(null), 3000)
+  }
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!subscribeEmail) {
+      showToast('Please enter your email address', 'error')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subscribeEmail)) {
+      showToast('Please enter a valid email address', 'error')
+      return
+    }
+    // Here you would typically send the email to your backend
+    showToast('Successfully subscribed! Welcome to Dentrax family! 🎉', 'success')
+    setSubscribeEmail('')
   }
 
   const handleAddToCart = async (product: typeof products[0]) => {
@@ -284,15 +300,15 @@ export default function ShopPage() {
 
             <div className="flex flex-wrap justify-center gap-6 text-white/80">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">Clinically Tested</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">FDA Approved</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">30-Day Guarantee</span>
               </div>
             </div>
@@ -455,10 +471,10 @@ export default function ShopPage() {
                     <div className="absolute bottom-4 left-4 z-20">
                       <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold shadow-lg ${
                         product.inStock
-                          ? 'bg-green-100/95 backdrop-blur-sm text-green-700 border border-green-200'
+                          ? 'bg-sky-100/95 backdrop-blur-sm text-sky-700 border border-sky-200'
                           : 'bg-red-100/95 backdrop-blur-sm text-red-700 border border-red-200'
                       }`}>
-                        <div className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                        <div className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-sky-500' : 'bg-red-500'}`}></div>
                         {product.inStock ? 'In Stock' : 'Out of Stock'}
                       </span>
                     </div>
@@ -490,7 +506,7 @@ export default function ShopPage() {
                       {product.originalPrice > product.price && (
                         <div className="flex flex-col">
                           <span className="text-lg text-gray-500 line-through">{product.originalPrice} JD</span>
-                          <span className="text-sm font-semibold text-green-600">
+                          <span className="text-sm font-semibold text-sky-600">
                             Save {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
                           </span>
                         </div>
@@ -630,13 +646,16 @@ export default function ShopPage() {
               transition={{ delay: 0.4 }}
               className="max-w-md mx-auto"
             >
-              <div className="flex gap-3">
+              <form onSubmit={handleSubscribe} className="flex gap-3">
                 <input
                   type="email"
+                  value={subscribeEmail}
+                  onChange={(e) => setSubscribeEmail(e.target.value)}
                   placeholder="Enter your email address"
                   className="flex-1 px-6 py-4 bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-2xl text-white placeholder-white/70 focus:ring-4 focus:ring-white/20 focus:border-white/40 focus:bg-white/20 transition-all duration-300 font-medium"
                 />
                 <motion.button
+                  type="submit"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="bg-white text-primary px-8 py-4 rounded-2xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-500 flex items-center gap-2"
@@ -644,7 +663,7 @@ export default function ShopPage() {
                   <Award className="w-5 h-5" />
                   Subscribe
                 </motion.button>
-              </div>
+              </form>
 
               <motion.p
                 initial={{ opacity: 0 }}
@@ -663,15 +682,15 @@ export default function ShopPage() {
               className="flex flex-wrap justify-center gap-6 mt-12 text-white/80"
             >
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">Product Updates</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">Expert Tips</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Check className="w-4 h-4 text-green-400" />
+                <Check className="w-4 h-4 text-sky-400" />
                 <span className="text-sm font-medium">Exclusive Offers</span>
               </div>
             </motion.div>
@@ -893,15 +912,15 @@ export default function ShopPage() {
                     {/* Benefits */}
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <div className="w-8 h-8 bg-green-500/10 rounded-lg flex items-center justify-center">
-                          <Heart className="w-5 h-5 text-green-500" />
+                        <div className="w-8 h-8 bg-sky-500/10 rounded-lg flex items-center justify-center">
+                          <Heart className="w-5 h-5 text-sky-500" />
                         </div>
                         Benefits
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {showLongDescription.longDescription.benefits.map((benefit, index) => (
-                          <div key={index} className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                            <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
+                          <div key={index} className="flex items-center gap-3 p-3 bg-sky-50 rounded-lg">
+                            <Check className="w-5 h-5 text-sky-600 flex-shrink-0" />
                             <span className="text-gray-700">{benefit}</span>
                           </div>
                         ))}
@@ -983,7 +1002,7 @@ export default function ShopPage() {
           >
             <div className={`flex items-center gap-3 px-6 py-4 rounded-lg shadow-lg ${
               toast.type === 'success' 
-                ? 'bg-green-500 text-white' 
+                ? 'bg-sky-500 text-white' 
                 : 'bg-red-500 text-white'
             }`}>
               {toast.type === 'success' ? (

@@ -62,6 +62,47 @@ const Checkout = () => {
     }
   }
 
+  const createOrderInSystem = async () => {
+    try {
+      const orderData = {
+        customer: {
+          name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone
+        },
+        products: state.items.map(item => ({
+          id: item.id,
+          name: item.name,
+          quantity: item.quantity,
+          price: item.price,
+          image: item.image
+        })),
+        total: total,
+        paymentMethod: formData.paymentMethod === 'card' ? 'Credit Card' : 'Cash on Delivery',
+        shippingAddress: `${formData.address}, ${formData.city}, ${formData.postalCode}`,
+        notes: ''
+      }
+
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(orderData)
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to create order')
+      }
+
+      return await response.json()
+    } catch (error) {
+      console.error('Error creating order:', error)
+      alert('Failed to create order. Please try again.')
+      return null
+    }
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -72,10 +113,14 @@ const Checkout = () => {
 
     // Handle cash on delivery
     setIsProcessing(true)
-    await new Promise(resolve => setTimeout(resolve, 3000))
+    const order = await createOrderInSystem()
+    await new Promise(resolve => setTimeout(resolve, 2000))
     setIsProcessing(false)
-    setOrderComplete(true)
-    clearCart()
+    
+    if (order) {
+      setOrderComplete(true)
+      clearCart()
+    }
   }
 
   const handleCardSubmit = async (e: React.FormEvent) => {
@@ -100,8 +145,16 @@ const Checkout = () => {
     }
 
     setIsProcessing(true)
+    // Create order in system first
+    const order = await createOrderInSystem()
+    
+    if (!order) {
+      setIsProcessing(false)
+      return
+    }
+    
     // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 3000))
+    await new Promise(resolve => setTimeout(resolve, 2000))
     setIsProcessing(false)
     setOrderComplete(true)
     clearCart()
@@ -113,7 +166,7 @@ const Checkout = () => {
 
   if (orderComplete) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-50 flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -123,7 +176,7 @@ const Checkout = () => {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6"
+            className="w-20 h-20 bg-sky-500 rounded-full flex items-center justify-center mx-auto mb-6"
           >
             <Check className="w-10 h-10 text-white" />
           </motion.div>
@@ -347,7 +400,7 @@ const Checkout = () => {
                         className="w-4 h-4 text-primary focus:ring-primary"
                       />
                       <label htmlFor="cash" className="flex items-center gap-2 cursor-pointer">
-                        <span className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">₪</span>
+                        <span className="w-5 h-5 bg-sky-500 rounded-full flex items-center justify-center text-white text-xs font-bold">₪</span>
                         <span className="font-medium">Cash on Delivery</span>
                       </label>
                     </div>
@@ -435,7 +488,7 @@ const Checkout = () => {
                 <div className="mt-6 pt-6 border-t border-gray-200">
                   <div className="flex items-center justify-center gap-6 text-sm text-gray-600">
                     <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-green-500" />
+                      <Shield className="w-4 h-4 text-sky-500" />
                       <span>Secure Payment</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -565,12 +618,12 @@ const Checkout = () => {
                   </div>
 
                   {/* Security Notice */}
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 p-4 rounded-2xl border border-green-100">
+                  <div className="bg-gradient-to-r from-sky-50 to-blue-50 p-4 rounded-2xl border border-sky-100">
                     <div className="flex items-center gap-3">
-                      <Shield className="w-5 h-5 text-green-600" />
+                      <Shield className="w-5 h-5 text-sky-600" />
                       <div className="text-sm">
-                        <p className="font-semibold text-green-800">Secure Payment</p>
-                        <p className="text-green-700">Your card details are encrypted and secure</p>
+                        <p className="font-semibold text-sky-800">Secure Payment</p>
+                        <p className="text-sky-700">Your card details are encrypted and secure</p>
                       </div>
                     </div>
                   </div>

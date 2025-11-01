@@ -24,12 +24,7 @@ const AboutDentrax = () => (
 
             <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
               <p>
-                Dentrax is a premium oral-care brand from <strong className="text-primary">Roxate Ltd (UK)</strong>,
-                combining medical-grade engineering with minimalist design.
-              </p>
-              <p>
-                Our mission is simple — make daily oral care smarter, cleaner, and more human.
-                From high-pressure water flossers to advanced sonic toothbrushes, every Dentrax device is built to deliver precision, performance, and trust.
+                Meet Gianta, the technological powerhouse that brought Dentrax to life. Established in 2019, Gianta Ltd is not just a company; it's a visionary force specializing in crafting brands through technological innovation. As the driving force behind Dentrax, Gianta infuses cutting-edge technology, precision engineering, and a commitment to excellence into every product we create.
               </p>
             </div>
 
